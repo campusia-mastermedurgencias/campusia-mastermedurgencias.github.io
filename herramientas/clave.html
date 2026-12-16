@@ -1,0 +1,311 @@
+<section class="clave" id="clave" data-lang="es">
+  <h2>La clave de IA, explicada desde cero</h2>
+  <p class="lead">Las apps que usan inteligencia artificial te piden una clave de IA la primera vez. Se consigue en diez minutos y, con un límite de gasto, nunca pagarás más de lo que decidas. Todas las apps de este campus funcionan también sin clave: la clave solo activa el tutor de IA.</p>
+
+  <div class="clave-dos">
+    <div class="clave-bloque">
+      <h3>¿Qué es una clave de API?</h3>
+      <p>Es una contraseña larga que te da una empresa de inteligencia artificial (OpenAI, Google o Anthropic) para que una aplicación pueda pedirle trabajo a su modelo en tu nombre. Piensa en ella como una tarjeta de prepago: la app la usa para encargar el trabajo y el proveedor te cobra solo lo que gastes, normalmente céntimos.</p>
+      <p>No es lo mismo que una suscripción a ChatGPT o a Claude. Esas cuotas mensuales sirven para chatear en su web y no incluyen el uso por API: la clave se crea y se paga aparte, en la plataforma para desarrolladores de cada empresa.</p>
+    </div>
+    <div class="clave-bloque">
+      <h3>Cómo funcionan las apps</h3>
+      <ul>
+        <li>Todo ocurre en tu navegador: no hay que instalar nada ni crear una cuenta.</li>
+        <li>La app envía tu petición directamente a tu proveedor de IA con tu clave y te muestra el resultado. No pasa por ningún servidor intermedio.</li>
+        <li>La clave se guarda en tu navegador y solo se envía a tu proveedor cuando la app le pide trabajo.</li>
+        <li>Muchas apps aceptan OpenAI, Google Gemini o Anthropic Claude; algunas solo OpenAI. La descripción de cada app lo indica.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="clave-bloque guia">
+    <h3>Cómo conseguir tu clave</h3>
+    <div class="tabs" role="tablist" aria-label="Proveedor de IA">
+      <button role="tab" aria-selected="true" data-tab="openai">OpenAI <small>vale en todas las apps</small></button>
+      <button role="tab" aria-selected="false" data-tab="gemini" tabindex="-1">Google Gemini</button>
+      <button role="tab" aria-selected="false" data-tab="anthropic" tabindex="-1">Anthropic Claude</button>
+    </div>
+    <div role="tabpanel" data-panel="openai">
+      <ol>
+        <li><div>Entra en <a href="https://platform.openai.com" target="_blank" rel="noopener">platform.openai.com</a> y crea una cuenta. Es la plataforma para desarrolladores, distinta de ChatGPT, aunque puedes usar el mismo correo.</div></li>
+        <li><div>En <b>Billing</b>, añade un método de pago y compra un crédito pequeño, por ejemplo 5 €. Es saldo de prepago: cuando se acaba, deja de funcionar sin cobrarte más.</div></li>
+        <li><div>En <b>Limits</b>, fija un límite de gasto mensual bajo. Así controlas lo que puedes gastar como mucho.</div></li>
+        <li><div>En <b>API keys</b>, pulsa <b>Create new secret key</b>. Empieza por <code>sk-</code>. Cópiala en ese momento: no se vuelve a mostrar.</div></li>
+        <li><div>Pégala en la app cuando te la pida.</div></li>
+      </ol>
+      <a class="ir" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Abrir la página de claves de OpenAI</a>
+    </div>
+    <div role="tabpanel" data-panel="gemini" hidden>
+      <ol>
+        <li><div>Entra en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> con tu cuenta de Google.</div></li>
+        <li><div>Acepta las condiciones y pulsa <b>Create API key</b>. Google ofrece una capa gratuita con límites de uso, suficiente para probar.</div></li>
+        <li><div>Copia la clave (empieza por <code>AIza</code>).</div></li>
+        <li><div>Si la usas mucho, la capa gratuita se queda corta: activa la facturación en Google Cloud y fija un presupuesto con alerta.</div></li>
+        <li><div>Pégala en la app, eligiendo Google Gemini como proveedor.</div></li>
+      </ol>
+      <a class="ir" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Abrir Google AI Studio</a>
+    </div>
+    <div role="tabpanel" data-panel="anthropic" hidden>
+      <ol>
+        <li><div>Entra en <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> y crea una cuenta. Es distinta de la suscripción a Claude.</div></li>
+        <li><div>En <b>Billing</b>, compra un crédito pequeño de prepago.</div></li>
+        <li><div>En <b>Limits</b>, fija un límite de gasto mensual.</div></li>
+        <li><div>En <b>API keys</b>, pulsa <b>Create key</b> y cópiala (empieza por <code>sk-ant-</code>).</div></li>
+        <li><div>Pégala en la app, eligiendo Anthropic Claude como proveedor.</div></li>
+      </ol>
+      <a class="ir" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Abrir la consola de Anthropic</a>
+    </div>
+  </div>
+
+  <div class="clave-bloque">
+    <h3>¿Qué modelo elegir?</h3>
+    <p>Con la misma clave puedes usar varios modelos, de menor a mayor capacidad. Se paga por <b>tokens</b> (un token es más o menos tres cuartos de palabra): los de <b>entrada</b> son lo que la app envía al modelo y los de <b>salida</b>, lo que el modelo escribe. Entre el más barato y el más caro de un mismo proveedor el precio puede multiplicarse por cien, así que empieza por el económico y sube solo si el resultado no te convence.</p>
+    <div class="tabs" role="group" aria-label="Ver modelos de">
+      <button type="button" data-prov="openai" aria-pressed="true">OpenAI</button>
+      <button type="button" data-prov="anthropic" aria-pressed="false">Anthropic Claude</button>
+      <button type="button" data-prov="gemini" aria-pressed="false">Google Gemini</button>
+    </div>
+    <div class="escalera" data-prov="openai">
+      <div class="peldanos">
+        <div class="peldano"><h4>GPT-6 Luna</h4><p>Tareas acotadas y de gran volumen</p><span class="precio">0,10 / 0,50</span><small>USD por millón de tokens, entrada / salida</small></div>
+        <div class="peldano"><h4>GPT-6.1 Terra</h4><p>Uso del ordenador, razonamiento visual y trabajo de oficina</p><span class="precio">1 / 5</span><small>USD por millón de tokens, entrada / salida</small></div>
+        <div class="peldano"><h4>GPT-6.1 Sol</h4><p>Equilibrio entre capacidad y coste para programación y trabajo profesional</p><span class="precio">2 / 10</span><small>USD por millón de tokens, entrada / salida</small></div>
+        <div class="peldano"><h4>GPT-6 Astra</h4><p>El razonamiento y la programación más exigentes</p><span class="precio">10 / 50</span><small>USD por millón de tokens, entrada / salida</small></div>
+      </div>
+      <p class="escalera-pie">Tarifas base de OpenAI, finales de 2026 (fuente: LISDATA).</p>
+    </div>
+    <div class="escalera" data-prov="anthropic" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Claude Haiku 5.5</h4><p>Rápido y económico, para tareas acotadas y de mucho volumen</p><span class="precio">0,10 / 0,50</span><small>USD por millón de tokens, entrada / salida</small><span class="ojo">Con más de 100.000 tokens de entrada por petición sube a 0,50 / 2,50.</span></div>
+        <div class="peldano"><h4>Claude Sonnet 5.5</h4><p>Equilibrio entre capacidad y coste para el trabajo diario</p><span class="precio">2 / 10</span><small>USD por millón de tokens, entrada / salida</small></div>
+        <div class="peldano"><h4>Claude Opus 5.5</h4><p>Razonamiento complejo, programación y tareas largas</p><span class="precio">4 / 20</span><small>USD por millón de tokens, entrada / salida</small></div>
+        <div class="peldano"><h4>Claude Fable 5.1</h4><p>El más capaz disponible al público, para lo más exigente</p><span class="precio">10 / 50</span><small>USD por millón de tokens, entrada / salida</small></div>
+      </div>
+      <p class="escalera-pie">Tarifas base publicadas por Anthropic, consultadas el 18 de noviembre de 2026.</p>
+    </div>
+    <div class="escalera" data-prov="gemini" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Gemini 3.1 Flash-Lite</h4><p>El más económico, para tareas sencillas y de mucho volumen</p><span class="precio">0,25 / 1,50</span><small>USD por millón de tokens, entrada / salida</small><span class="ojo">Con capa gratuita.</span></div>
+        <div class="peldano"><h4>Gemini 3.8 Flash</h4><p>Rápido y equilibrado para el trabajo diario</p><span class="precio">0,75 / 3,75</span><small>USD por millón de tokens, entrada / salida</small><span class="ojo">Con capa gratuita. Precio de lanzamiento hasta el 31 de diciembre; después, 1,50 / 7,50.</span></div>
+        <div class="peldano"><h4>Gemini 3.1 Pro</h4><p>Razonamiento complejo y documentos largos</p><span class="precio">2 / 12</span><small>USD por millón de tokens, entrada / salida</small><span class="ojo">Sin capa gratuita.</span></div>
+        <div class="peldano"><h4>Gemini 4 Argon</h4><p>El modelo más capaz de Google</p><span class="precio">4 / 20</span><small>USD por millón de tokens, entrada / salida</small><span class="ojo">Sin capa gratuita. Desde el 1 de diciembre; hasta entonces, 2 / 10.</span></div>
+      </div>
+      <p class="escalera-pie">Tarifas de pago de la API de Gemini (hasta 200.000 tokens de entrada), consultadas el 18 de noviembre de 2026.</p>
+    </div>
+  </div>
+
+  <div class="clave-tres">
+    <div class="clave-bloque"><h3>¿Cuánto cuesta?</h3><p>Se paga por uso. Con un modelo económico, cada tarea suele costar céntimos; los trabajos largos, como un documento extenso o un banco de preguntas grande, rondan el euro.</p></div>
+    <div class="clave-bloque"><h3>¿Es seguro?</h3><p>La clave se guarda solo en tu navegador, nunca en un servidor de estas apps. Si usas un ordenador compartido, bórrala al terminar.</p></div>
+    <div class="clave-bloque"><h3>Si se te escapa</h3><p>No la pegues en chats ni redes. Si crees que alguien la ha visto, revócala en la web del proveedor y crea otra: la antigua deja de funcionar al momento.</p></div>
+  </div>
+</section>
+
+<section class="clave" id="clave-en" data-lang="en" hidden>
+  <h2>Your AI key, explained from scratch</h2>
+  <p class="lead">The apps that use artificial intelligence ask for an AI key the first time. Getting one takes ten minutes and, with a spending limit, you will never pay more than you decide. Every app in this campus also works without a key: the key only switches on the AI tutor.</p>
+
+  <div class="clave-dos">
+    <div class="clave-bloque">
+      <h3>What is an API key?</h3>
+      <p>It is a long password that an AI company (OpenAI, Google or Anthropic) gives you so that an application can ask its model to do work on your behalf. Think of it as a prepaid card: the app uses it to order the work and the provider charges you only for what you use, usually cents.</p>
+      <p>It is not the same as a ChatGPT or Claude subscription. Those monthly plans are for chatting on their website and do not include API usage: the key is created and paid for separately, on each company's developer platform.</p>
+    </div>
+    <div class="clave-bloque">
+      <h3>How the apps work</h3>
+      <ul>
+        <li>Everything happens in your browser: nothing to install and no account to create.</li>
+        <li>The app sends your request straight to your AI provider with your key and shows you the result. No intermediate server is involved.</li>
+        <li>The key is stored in your browser and is only sent to your provider when the app asks it to do work.</li>
+        <li>Many apps accept OpenAI, Google Gemini or Anthropic Claude; some only OpenAI. Each app's description says which.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="clave-bloque guia">
+    <h3>How to get your key</h3>
+    <div class="tabs" role="tablist" aria-label="AI provider">
+      <button role="tab" aria-selected="true" data-tab="openai">OpenAI <small>works in every app</small></button>
+      <button role="tab" aria-selected="false" data-tab="gemini" tabindex="-1">Google Gemini</button>
+      <button role="tab" aria-selected="false" data-tab="anthropic" tabindex="-1">Anthropic Claude</button>
+    </div>
+    <div role="tabpanel" data-panel="openai">
+      <ol>
+        <li><div>Go to <a href="https://platform.openai.com" target="_blank" rel="noopener">platform.openai.com</a> and create an account. It is the developer platform, separate from ChatGPT, although you can use the same email.</div></li>
+        <li><div>Under <b>Billing</b>, add a payment method and buy a small credit, for example $5. It is prepaid balance: when it runs out, it stops working without charging you more.</div></li>
+        <li><div>Under <b>Limits</b>, set a low monthly spending limit. That caps the most you can spend.</div></li>
+        <li><div>Under <b>API keys</b>, click <b>Create new secret key</b>. It starts with <code>sk-</code>. Copy it right away: it is not shown again.</div></li>
+        <li><div>Paste it into the app when asked.</div></li>
+      </ol>
+      <a class="ir" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Open the OpenAI keys page</a>
+    </div>
+    <div role="tabpanel" data-panel="gemini" hidden>
+      <ol>
+        <li><div>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> with your Google account.</div></li>
+        <li><div>Accept the terms and click <b>Create API key</b>. Google offers a free tier with usage limits, enough to try things out.</div></li>
+        <li><div>Copy the key (it starts with <code>AIza</code>).</div></li>
+        <li><div>If you use it a lot, the free tier falls short: enable billing in Google Cloud and set a budget with an alert.</div></li>
+        <li><div>Paste it into the app, choosing Google Gemini as the provider.</div></li>
+      </ol>
+      <a class="ir" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Open Google AI Studio</a>
+    </div>
+    <div role="tabpanel" data-panel="anthropic" hidden>
+      <ol>
+        <li><div>Go to <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> and create an account. It is separate from a Claude subscription.</div></li>
+        <li><div>Under <b>Billing</b>, buy a small prepaid credit.</div></li>
+        <li><div>Under <b>Limits</b>, set a monthly spending limit.</div></li>
+        <li><div>Under <b>API keys</b>, click <b>Create key</b> and copy it (it starts with <code>sk-ant-</code>).</div></li>
+        <li><div>Paste it into the app, choosing Anthropic Claude as the provider.</div></li>
+      </ol>
+      <a class="ir" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Open the Anthropic console</a>
+    </div>
+  </div>
+
+  <div class="clave-bloque">
+    <h3>Which model should I choose?</h3>
+    <p>With the same key you can use several models, from least to most capable. You pay per <b>token</b> (a token is roughly three quarters of a word): <b>input</b> tokens are what the app sends to the model and <b>output</b> tokens are what the model writes. Between the cheapest and the most expensive model from the same provider the price can be a hundred times higher, so start with the budget one and move up only if the result doesn't convince you.</p>
+    <div class="tabs" role="group" aria-label="Show models from">
+      <button type="button" data-prov="openai" aria-pressed="true">OpenAI</button>
+      <button type="button" data-prov="anthropic" aria-pressed="false">Anthropic Claude</button>
+      <button type="button" data-prov="gemini" aria-pressed="false">Google Gemini</button>
+    </div>
+    <div class="escalera" data-prov="openai">
+      <div class="peldanos">
+        <div class="peldano"><h4>GPT-6 Luna</h4><p>Narrow, high-volume tasks</p><span class="precio">0.10 / 0.50</span><small>USD per million tokens, input / output</small></div>
+        <div class="peldano"><h4>GPT-6.1 Terra</h4><p>Computer use, visual reasoning and office work</p><span class="precio">1 / 5</span><small>USD per million tokens, input / output</small></div>
+        <div class="peldano"><h4>GPT-6.1 Sol</h4><p>Balance of capability and cost for coding and professional work</p><span class="precio">2 / 10</span><small>USD per million tokens, input / output</small></div>
+        <div class="peldano"><h4>GPT-6 Astra</h4><p>The most demanding reasoning and coding</p><span class="precio">10 / 50</span><small>USD per million tokens, input / output</small></div>
+      </div>
+      <p class="escalera-pie">OpenAI base rates, late 2026 (source: LISDATA).</p>
+    </div>
+    <div class="escalera" data-prov="anthropic" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Claude Haiku 5.5</h4><p>Fast and affordable, for narrow, high-volume tasks</p><span class="precio">0.10 / 0.50</span><small>USD per million tokens, input / output</small><span class="ojo">Above 100,000 input tokens per request it rises to 0.50 / 2.50.</span></div>
+        <div class="peldano"><h4>Claude Sonnet 5.5</h4><p>Balance of capability and cost for everyday work</p><span class="precio">2 / 10</span><small>USD per million tokens, input / output</small></div>
+        <div class="peldano"><h4>Claude Opus 5.5</h4><p>Complex reasoning, coding and long tasks</p><span class="precio">4 / 20</span><small>USD per million tokens, input / output</small></div>
+        <div class="peldano"><h4>Claude Fable 5.1</h4><p>The most capable publicly available model, for the most demanding work</p><span class="precio">10 / 50</span><small>USD per million tokens, input / output</small></div>
+      </div>
+      <p class="escalera-pie">Base rates published by Anthropic, checked on 18 November 2026.</p>
+    </div>
+    <div class="escalera" data-prov="gemini" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Gemini 3.1 Flash-Lite</h4><p>The cheapest, for simple, high-volume tasks</p><span class="precio">0.25 / 1.50</span><small>USD per million tokens, input / output</small><span class="ojo">Free tier available.</span></div>
+        <div class="peldano"><h4>Gemini 3.8 Flash</h4><p>Fast and balanced for everyday work</p><span class="precio">0.75 / 3.75</span><small>USD per million tokens, input / output</small><span class="ojo">Free tier available. Launch price until 31 December; then 1.50 / 7.50.</span></div>
+        <div class="peldano"><h4>Gemini 3.1 Pro</h4><p>Complex reasoning and long documents</p><span class="precio">2 / 12</span><small>USD per million tokens, input / output</small><span class="ojo">No free tier.</span></div>
+        <div class="peldano"><h4>Gemini 4 Argon</h4><p>Google's most capable model</p><span class="precio">4 / 20</span><small>USD per million tokens, input / output</small><span class="ojo">No free tier. From 1 December; until then, 2 / 10.</span></div>
+      </div>
+      <p class="escalera-pie">Paid Gemini API rates (up to 200,000 input tokens), checked on 18 November 2026.</p>
+    </div>
+  </div>
+
+  <div class="clave-tres">
+    <div class="clave-bloque"><h3>How much does it cost?</h3><p>You pay per use. With a budget model, each task usually costs cents; long jobs, such as a lengthy document or a large question bank, come to around one euro.</p></div>
+    <div class="clave-bloque"><h3>Is it safe?</h3><p>The key is stored only in your browser, never on a server of these apps. If you use a shared computer, delete it when you finish.</p></div>
+    <div class="clave-bloque"><h3>If it leaks</h3><p>Don't paste it in chats or on social media. If you think someone has seen it, revoke it on the provider's website and create a new one: the old one stops working immediately.</p></div>
+  </div>
+</section>
+<section class="clave" id="clave-pt" data-lang="pt" hidden>
+  <h2>A chave de IA, explicada do zero</h2>
+  <p class="lead">Os apps que usam inteligência artificial pedem uma chave de IA na primeira vez. Você a consegue em dez minutos e, com um limite de gastos, nunca pagará mais do que decidir. Todos os apps deste campus funcionam também sem chave: a chave só ativa o tutor de IA.</p>
+
+  <div class="clave-dos">
+    <div class="clave-bloque">
+      <h3>O que é uma chave de API?</h3>
+      <p>É uma senha longa que uma empresa de inteligência artificial (OpenAI, Google ou Anthropic) fornece para que um aplicativo possa pedir trabalho ao modelo dela em seu nome. Pense nela como um cartão pré-pago: o app a usa para encomendar o trabalho e o fornecedor cobra apenas o que você gastar, normalmente centavos.</p>
+      <p>Não é o mesmo que uma assinatura do ChatGPT ou do Claude. Essas mensalidades servem para conversar no site deles e não incluem o uso por API: a chave é criada e paga à parte, na plataforma para desenvolvedores de cada empresa.</p>
+    </div>
+    <div class="clave-bloque">
+      <h3>Como os apps funcionam</h3>
+      <ul>
+        <li>Tudo acontece no seu navegador: não é preciso instalar nada nem criar uma conta.</li>
+        <li>O app envia o seu pedido diretamente ao seu fornecedor de IA com a sua chave e mostra o resultado. Não passa por nenhum servidor intermediário.</li>
+        <li>A chave fica guardada no seu navegador e só é enviada ao seu fornecedor quando o app pede trabalho a ele.</li>
+        <li>Muitos apps aceitam OpenAI, Google Gemini ou Anthropic Claude; alguns, apenas OpenAI. A descrição de cada app indica isso.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="clave-bloque guia">
+    <h3>Como obter a sua chave</h3>
+    <div class="tabs" role="tablist" aria-label="Fornecedor de IA">
+      <button role="tab" aria-selected="true" data-tab="openai">OpenAI <small>funciona em todos os apps</small></button>
+      <button role="tab" aria-selected="false" data-tab="gemini" tabindex="-1">Google Gemini</button>
+      <button role="tab" aria-selected="false" data-tab="anthropic" tabindex="-1">Anthropic Claude</button>
+    </div>
+    <div role="tabpanel" data-panel="openai">
+      <ol>
+        <li><div>Acesse <a href="https://platform.openai.com" target="_blank" rel="noopener">platform.openai.com</a> e crie uma conta. É a plataforma para desenvolvedores, diferente do ChatGPT, embora você possa usar o mesmo e-mail.</div></li>
+        <li><div>Em <b>Billing</b>, adicione um meio de pagamento e compre um crédito pequeno, por exemplo 5 USD. É saldo pré-pago: quando acaba, deixa de funcionar sem cobrar mais.</div></li>
+        <li><div>Em <b>Limits</b>, defina um limite de gastos mensal baixo. Assim você controla o máximo que pode gastar.</div></li>
+        <li><div>Em <b>API keys</b>, clique em <b>Create new secret key</b>. Ela começa com <code>sk-</code>. Copie-a nesse momento: ela não é mostrada de novo.</div></li>
+        <li><div>Cole-a no app quando ele pedir.</div></li>
+      </ol>
+      <a class="ir" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Abrir a página de chaves da OpenAI</a>
+    </div>
+    <div role="tabpanel" data-panel="gemini" hidden>
+      <ol>
+        <li><div>Acesse <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> com a sua conta do Google.</div></li>
+        <li><div>Aceite os termos e clique em <b>Create API key</b>. O Google oferece um nível gratuito com limites de uso, suficiente para testar.</div></li>
+        <li><div>Copie a chave (começa com <code>AIza</code>).</div></li>
+        <li><div>Se você usar muito, o nível gratuito fica curto: ative o faturamento no Google Cloud e defina um orçamento com alerta.</div></li>
+        <li><div>Cole-a no app, escolhendo Google Gemini como fornecedor.</div></li>
+      </ol>
+      <a class="ir" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Abrir o Google AI Studio</a>
+    </div>
+    <div role="tabpanel" data-panel="anthropic" hidden>
+      <ol>
+        <li><div>Acesse <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a> e crie uma conta. É diferente da assinatura do Claude.</div></li>
+        <li><div>Em <b>Billing</b>, compre um crédito pré-pago pequeno.</div></li>
+        <li><div>Em <b>Limits</b>, defina um limite de gastos mensal.</div></li>
+        <li><div>Em <b>API keys</b>, clique em <b>Create key</b> e copie-a (começa com <code>sk-ant-</code>).</div></li>
+        <li><div>Cole-a no app, escolhendo Anthropic Claude como fornecedor.</div></li>
+      </ol>
+      <a class="ir" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Abrir o console da Anthropic</a>
+    </div>
+  </div>
+
+  <div class="clave-bloque">
+    <h3>Qual modelo escolher?</h3>
+    <p>Com a mesma chave você pode usar vários modelos, do menos ao mais capaz. Paga-se por <b>tokens</b> (um token equivale a cerca de três quartos de palavra): os de <b>entrada</b> são o que o app envia ao modelo e os de <b>saída</b>, o que o modelo escreve. Entre o mais barato e o mais caro de um mesmo fornecedor o preço pode ser multiplicado por cem; por isso, comece pelo econômico e suba apenas se o resultado não convencer você.</p>
+    <div class="tabs" role="group" aria-label="Ver modelos de">
+      <button type="button" data-prov="openai" aria-pressed="true">OpenAI</button>
+      <button type="button" data-prov="anthropic" aria-pressed="false">Anthropic Claude</button>
+      <button type="button" data-prov="gemini" aria-pressed="false">Google Gemini</button>
+    </div>
+    <div class="escalera" data-prov="openai">
+      <div class="peldanos">
+        <div class="peldano"><h4>GPT-6 Luna</h4><p>Tarefas delimitadas e de grande volume</p><span class="precio">0,10 / 0,50</span><small>USD por milhão de tokens, entrada / saída</small></div>
+        <div class="peldano"><h4>GPT-6.1 Terra</h4><p>Uso do computador, raciocínio visual e trabalho de escritório</p><span class="precio">1 / 5</span><small>USD por milhão de tokens, entrada / saída</small></div>
+        <div class="peldano"><h4>GPT-6.1 Sol</h4><p>Equilíbrio entre capacidade e custo para programação e trabalho profissional</p><span class="precio">2 / 10</span><small>USD por milhão de tokens, entrada / saída</small></div>
+        <div class="peldano"><h4>GPT-6 Astra</h4><p>O raciocínio e a programação mais exigentes</p><span class="precio">10 / 50</span><small>USD por milhão de tokens, entrada / saída</small></div>
+      </div>
+      <p class="escalera-pie">Tarifas base da OpenAI, final de 2026 (fonte: LISDATA).</p>
+    </div>
+    <div class="escalera" data-prov="anthropic" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Claude Haiku 5.5</h4><p>Rápido e econômico, para tarefas delimitadas e de muito volume</p><span class="precio">0,10 / 0,50</span><small>USD por milhão de tokens, entrada / saída</small><span class="ojo">Com mais de 100.000 tokens de entrada por pedido, sobe para 0,50 / 2,50.</span></div>
+        <div class="peldano"><h4>Claude Sonnet 5.5</h4><p>Equilíbrio entre capacidade e custo para o trabalho diário</p><span class="precio">2 / 10</span><small>USD por milhão de tokens, entrada / saída</small></div>
+        <div class="peldano"><h4>Claude Opus 5.5</h4><p>Raciocínio complexo, programação e tarefas longas</p><span class="precio">4 / 20</span><small>USD por milhão de tokens, entrada / saída</small></div>
+        <div class="peldano"><h4>Claude Fable 5.1</h4><p>O mais capaz disponível ao público, para o mais exigente</p><span class="precio">10 / 50</span><small>USD por milhão de tokens, entrada / saída</small></div>
+      </div>
+      <p class="escalera-pie">Tarifas base publicadas pela Anthropic, consultadas em 18 de novembro de 2026.</p>
+    </div>
+    <div class="escalera" data-prov="gemini" hidden>
+      <div class="peldanos">
+        <div class="peldano"><h4>Gemini 3.1 Flash-Lite</h4><p>O mais econômico, para tarefas simples e de muito volume</p><span class="precio">0,25 / 1,50</span><small>USD por milhão de tokens, entrada / saída</small><span class="ojo">Com nível gratuito.</span></div>
+        <div class="peldano"><h4>Gemini 3.8 Flash</h4><p>Rápido e equilibrado para o trabalho diário</p><span class="precio">0,75 / 3,75</span><small>USD por milhão de tokens, entrada / saída</small><span class="ojo">Com nível gratuito. Preço de lançamento até 31 de dezembro; depois, 1,50 / 7,50.</span></div>
+        <div class="peldano"><h4>Gemini 3.1 Pro</h4><p>Raciocínio complexo e documentos longos</p><span class="precio">2 / 12</span><small>USD por milhão de tokens, entrada / saída</small><span class="ojo">Sem nível gratuito.</span></div>
+        <div class="peldano"><h4>Gemini 4 Argon</h4><p>O modelo mais capaz do Google</p><span class="precio">4 / 20</span><small>USD por milhão de tokens, entrada / saída</small><span class="ojo">Sem nível gratuito. A partir de 1º de dezembro; até lá, 2 / 10.</span></div>
+      </div>
+      <p class="escalera-pie">Tarifas pagas da API do Gemini (até 200.000 tokens de entrada), consultadas em 18 de novembro de 2026.</p>
+    </div>
+  </div>
+
+  <div class="clave-tres">
+    <div class="clave-bloque"><h3>Quanto custa?</h3><p>Paga-se pelo uso. Com um modelo econômico, cada tarefa costuma custar centavos; os trabalhos longos, como um documento extenso ou um banco de questões grande, ficam em torno de um euro.</p></div>
+    <div class="clave-bloque"><h3>É seguro?</h3><p>A chave fica guardada apenas no seu navegador, nunca em um servidor destes apps. Se você usa um computador compartilhado, apague-a ao terminar.</p></div>
+    <div class="clave-bloque"><h3>Se ela vazar</h3><p>Não a cole em chats nem em redes sociais. Se achar que alguém a viu, revogue-a no site do fornecedor e crie outra: a antiga deixa de funcionar na hora.</p></div>
+  </div>
+</section>
+

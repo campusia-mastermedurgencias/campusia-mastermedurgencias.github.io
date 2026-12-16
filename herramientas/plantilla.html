@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1F1B1C">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="CampusIA MedUrgencias: una app de aprendizaje interactiva por cada asignatura del Máster Universitario en Medicina de Urgencias-Emergencias de la UMH. En el navegador, de código abierto y citable con DOI.">
+<title>CampusIA MedUrgencias · Apps de aprendizaje para el Máster en Medicina de Urgencias-Emergencias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+{{CSS}}
+/* ── Paleta MedUrgencias: el rojo y el gris de la web del máster ── */
+:root{--tinta:#1F1B1C;--acero:#4A4345;--gris:#5F5759;--papel:#F8F6F5;--linea:#E3DCDB;--linea-2:#EDE7E6;--verde:#BD2A34;--verde-osc:#A3222B;--verde-claro:#FF9C9F;--brasa:#BD2A34;--brasa-osc:#BD2A34;--dev:#1D6A9C}
+.hero{background:radial-gradient(620px 320px at 94% 8%,rgba(189,42,52,.72),transparent 70%),radial-gradient(460px 240px at 50% 115%,rgba(189,42,52,.28),transparent 70%),var(--tinta)}
+.hero .lede{color:#EFE6E5}.eyebrow{color:#E3D3D3}.puntos{color:#E3D3D3}
+.lang{border-color:#6B5F61}
+.app p.desc,.info p{color:#3D3638}
+.buscar:focus-within{box-shadow:0 0 0 3px rgba(189,42,52,.22)}
+.btn.pri:hover{background:#8F1C25}
+.chip.ok{background:#E2F2E6;color:#1E5B30}.chip.prep{background:#F3EEED;color:#554C4E}.chip.sede{background:#FBE9E9;color:#8A1C25}
+.clave{--bg:#F8F6F5;--border:#E3DCDB;--border-strong:#CFC5C4;--text:#1F1B1C;--muted:#5F5759;--doc:#A3222B}.clave code{background:#F1EBEA}
+.peldano:nth-child(2){background:#FBEFEF;border-color:#F1D9D9}.peldano:nth-child(3){background:#F6DCDD;border-color:#EBC2C4}.peldano:nth-child(4){background:var(--doc);border-color:var(--doc)}.peldano:nth-child(4) p,.peldano:nth-child(4) small{color:#FBE9E9}
+.logo-m{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:#BD2A34;color:#fff;font:800 17px var(--display)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.filtros button{font:600 13.5px var(--texto);border:1.5px solid var(--linea);background:#fff;color:var(--acero);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}.filtros button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.grupo{margin:26px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.grupo h3{margin:0;font:800 20px var(--display)}.grupo span{color:var(--gris);font-size:14px}
+.btn[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
+.autores li.dev b{color:var(--dev)}.autores summary{cursor:pointer;font-weight:600;color:var(--verde-osc);padding:6px 0}.autores details ul{margin:0;padding:0;list-style:none;display:grid;gap:3px}.autores a{white-space:nowrap}.autores-t{margin:0 0 -6px;font:600 12.5px var(--texto);color:var(--acero)}
+.diseno{margin:34px 0 0;background:#fff;border:1px solid var(--linea-2);border-radius:var(--r);padding:22px 24px;box-shadow:var(--sombra)}.diseno h2{margin:0 0 8px;font:800 22px var(--display)}.diseno ol{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px;font-size:15px;color:#3D3638}.diseno p{margin:8px 0 0;font-size:14.5px;color:#3D3638}.diseno a{color:var(--verde-osc)}
+.aviso{margin-top:6px}.seg{border-left:5px solid var(--verde);margin-top:14px}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+</svg>
+<header class="top"><div class="wrap"><a class="logo" href="./" aria-label="CampusIA MedUrgencias"><span class="logo-m" aria-hidden="true">U</span><span>Campus<em>IA</em> MedUrgencias</span></a>
+<label class="sr" for="lang" data-t="idioma">Idioma</label><select id="lang" class="lang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div></header>
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow" data-t="eyebrow">Máster Universitario en Medicina de Urgencias-Emergencias · UMH</p>
+  <h1 data-t="h1" data-html>Una app de aprendizaje para <em>cada asignatura</em> del máster</h1>
+  <p class="lede" data-t="lede">Herramientas interactivas a partir de la guía docente de cada asignatura: casos que evolucionan, simuladores, práctica espaciada y un tutor de IA estructurado. Se publican una a una, funcionan en el navegador sin instalar nada y son abiertas y citables.</p>
+  <ul class="puntos"><li><svg class="i"><use href="#i-check"/></svg><span data-t="p1">Funcionan sin clave de IA</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="p2">Español, inglés y portugués</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="p3">Tus datos se quedan en tu navegador</span></li><li><svg class="i"><use href="#i-check"/></svg><span data-t="p4">Código abierto (MIT) con DOI en Zenodo</span></li></ul>
+</section>
+<div class="bar"><h2 data-t="apps">Asignaturas</h2><label class="buscar"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="sr" data-t="buscarL">Buscar</span><input id="q" type="search" autocomplete="off" placeholder="Buscar por asignatura, código o profesorado"></label></div>
+<div class="filtros" role="group" aria-label="Filtrar por semestre" id="filtros"></div>
+<div id="lista" aria-live="polite"></div>
+<section class="diseno" aria-labelledby="dz">
+  <h2 id="dz" data-t="dzT">Cómo se usa la IA: un tutor estructurado, no un chat abierto</h2>
+  <p data-t="dz0">Las apps aplican el diseño de un ensayo aleatorizado con estudiantes de Física de Harvard, que aprendieron más y en menos tiempo con un tutor de IA estructurado que en una clase de aprendizaje activo (Kestin et al., 2025). Ese resultado no se ha comprobado en este máster. El diseño consiste en esto:</p>
+  <ol>
+    <li data-t="dz1">El tutor te lleva por cada problema paso a paso, en orden, y pregunta antes de explicar.</li>
+    <li data-t="dz2">Sus respuestas se apoyan en soluciones resueltas escritas de antemano y revisadas por el profesorado, así que no tiene que inventarlas.</li>
+    <li data-t="dz3">Lo que se puede comprobar (respuestas, dosis, escalas, tiempos) lo comprueba el código, no la IA.</li>
+    <li data-t="dz4">Feedback inmediato, tu propio ritmo y un pre-test y un post-test breves en cada lección para que veas lo que has aprendido.</li>
+  </ol>
+  <p data-t="dz5" data-html>Referencia: Kestin, G., Miller, K., Klales, A., Milbourne, T. &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. <i>Scientific Reports</i>, 15, 17458. <a href="https://doi.org/10.1038/s41598-025-97652-6" target="_blank" rel="noopener">doi:10.1038/s41598-025-97652-6</a></p>
+  <p data-t="dz6">Datos de aprendizaje: cada app guarda un registro anónimo de tu práctica en tu propio navegador. Puedes exportarlo si quieres; no se envía a ningún sitio. Cualquier uso en investigación requiere la aprobación de un comité de ética y consentimiento informado.</p>
+</section>
+<section class="diseno seg" aria-labelledby="sg">
+  <h2 id="sg" data-t="segT">Para aprender, no para atender</h2>
+  <p data-t="seg">Son herramientas de formación con casos ficticios. No sirven para tomar decisiones sobre pacientes reales ni sustituyen a los protocolos de tu servicio, a la ficha técnica de los medicamentos ni al juicio clínico. No introduzcas datos de pacientes. Cada app indicará la guía clínica que sigue y su año.</p>
+</section>
+<section class="info" aria-label="Información">
+  <div><h3 data-t="i1t">¿Cómo se usan?</h3><p data-t="i1">Abre la app de tu asignatura y empieza a practicar: los casos, los simuladores y el seguimiento del progreso funcionan sin clave. Para activar el tutor de IA, añade tu propia clave (OpenAI, Google Gemini o Anthropic Claude); se guarda solo en tu navegador.</p></div>
+  <div><h3 data-t="i2t">¿De dónde sale el contenido?</h3><p data-t="i2">De la guía docente que la UMH publica para cada asignatura. Lo que no está en la guía se marca como propuesta pendiente de revisión por el profesorado.</p></div>
+  <div><h3 data-t="i3t">¿Cómo se citan?</h3><p data-t="i3">Cada app publicada tiene autores con ORCID y un DOI de Zenodo. Usa el botón «Cómo citar» de su ficha.</p></div>
+</section>
+</main>
+
+{{CLAVE}}
+<footer class="wrap">
+  <p><span data-t="footDev">Desarrollado por</span> <a href="https://github.com/fborrasumh" target="_blank" rel="noopener">@fborrasumh</a> · Universidad Miguel Hernández de Elche</p>
+  <p class="aviso" data-t="footKey">Tu clave de IA se guarda en tu navegador y solo se envía al proveedor de IA que elijas.</p>
+  <p class="aviso" data-t="pie">CampusIA MedUrgencias es una iniciativa de innovación docente. No es la web oficial del máster ni de la UMH. Cada aplicación es responsabilidad de sus autores y se distribuye con licencia MIT. Son herramientas de apoyo: no sustituyen a la clase ni al criterio del profesorado.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* ══ Catálogo generado por herramientas/build_portal.py desde datos/*.json y datos/profesorado.csv. No editar a mano. ══ */
+const APPS = {{APPS}};
+const GRUPOS = [
+  {"id": "y1s1", "es": "Curso 1 · Primer semestre", "en": "Year 1 · First semester", "pt": "Ano 1 · Primeiro semestre"},
+  {"id": "y1s2", "es": "Curso 1 · Segundo semestre", "en": "Year 1 · Second semester", "pt": "Ano 1 · Segundo semestre"},
+  {"id": "y2s1", "es": "Curso 2 · Primer semestre", "en": "Year 2 · First semester", "pt": "Ano 2 · Primeiro semestre"},
+  {"id": "y2s2", "es": "Curso 2 · Segundo semestre", "en": "Year 2 · Second semester", "pt": "Ano 2 · Segundo semestre"},
+  {"id": "tfm", "es": "Trabajo fin de máster", "en": "Final master's project", "pt": "Trabalho final de mestrado"}
+];
+const MODULOS = {"clinica": {"es": "Formación clínica", "en": "Clinical training", "pt": "Formação clínica"}, "locomotor": {"es": "Sistema locomotor", "en": "Locomotor system", "pt": "Sistema locomotor"}, "critico": {"es": "Paciente crítico", "en": "Critical patient", "pt": "Doente crítico"}, "psiquiatria": {"es": "Psiquiatría", "en": "Psychiatry", "pt": "Psiquiatria"}, "pediatria": {"es": "Pediatría", "en": "Pediatrics", "pt": "Pediatria"}, "paliativa": {"es": "Medicina paliativa", "en": "Palliative medicine", "pt": "Medicina paliativa"}, "tfm": {"es": "TFM", "en": "Final project", "pt": "Trabalho final"}};
+/* Textos de la página (el español está en el HTML) y de las tarjetas. */
+const T = {
+  en: {"idioma": "Language", "eyebrow": "Master's Degree in Urgent and Emergency Medicine · UMH", "h1": "A learning app for <em>every course<\/em> of the master", "lede": "Interactive tools built from the official guide of each course: evolving cases, simulators, spaced practice and a structured AI tutor. They are released one by one, run in the browser with nothing to install, and are open and citable.", "p1": "Work without an AI key", "p2": "Spanish, English and Portuguese", "p3": "Your data stays in your browser", "p4": "Open source (MIT) with a Zenodo DOI", "apps": "Courses", "buscarL": "Search", "dzT": "How the AI is used: a structured tutor, not an open chat", "dz0": "The apps apply the design of a randomised trial with Harvard physics students, who learned more, in less time, with a structured AI tutor than in an active-learning class (Kestin et al., 2025). That result has not been tested in this master. The design works like this:", "dz1": "The tutor takes you through each problem one step at a time, in order, and asks before it explains.", "dz2": "Its answers are anchored to worked solutions written in advance and reviewed by the teaching staff, so it does not have to make them up.", "dz3": "Whatever can be checked (answers, doses, scales, timings) is checked by the code, not by the AI.", "dz4": "Immediate feedback, your own pace, and a short pre-test and post-test in each lesson so you can see what you learned.", "dz5": "Reference: Kestin, G., Miller, K., Klales, A., Milbourne, T. &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. <i>Scientific Reports<\/i>, 15, 17458. <a href=\"https://doi.org/10.1038/s41598-025-97652-6\" target=\"_blank\" rel=\"noopener\">doi:10.1038/s41598-025-97652-6<\/a>", "dz6": "Learning data: each app keeps an anonymous record of your practice in your own browser. You can export it if you wish; nothing is sent anywhere. Any research use requires ethics committee approval and informed consent.", "segT": "For learning, not for patient care", "seg": "These are training tools with fictional cases. They are not meant for decisions about real patients and do not replace your service’s protocols, the medicines’ product information or clinical judgement. Do not enter patient data. Each app will state the clinical guideline it follows and its year.", "i1t": "How do I use them?", "i1": "Open the app of your course and start practising: cases, simulators and progress tracking work without a key. To switch on the AI tutor, add your own key (OpenAI, Google Gemini or Anthropic Claude); it is stored only in your browser.", "i2t": "Where does the content come from?", "i2": "From the course guide that UMH publishes for each course. Anything not in the guide is marked as a proposal pending review by the teaching staff.", "i3t": "How do I cite them?", "i3": "Each published app has authors with ORCID and a Zenodo DOI. Use the “How to cite” button on its card.", "footDev": "Developed by", "footKey": "Your AI key is stored in your browser and is only sent to the AI provider you choose.", "pie": "CampusIA MedUrgencias is a teaching-innovation initiative. It is not the official website of the master or of UMH. Each application is the responsibility of its authors and is distributed under the MIT licence. They are support tools: they do not replace classes or the lecturers’ judgement."},
+  pt: {"idioma": "Idioma", "eyebrow": "Mestrado Universitário em Medicina de Urgência e Emergência · UMH", "h1": "Uma app de aprendizagem para <em>cada unidade curricular<\/em> do mestrado", "lede": "Ferramentas interativas a partir do programa de cada unidade curricular: casos que evoluem, simuladores, prática espaçada e um tutor de IA estruturado. São publicadas uma a uma, funcionam no navegador sem instalar nada e são abertas e citáveis.", "p1": "Funcionam sem chave de IA", "p2": "Espanhol, inglês e português", "p3": "Os seus dados ficam no seu navegador", "p4": "Código aberto (MIT) com DOI no Zenodo", "apps": "Unidades curriculares", "buscarL": "Pesquisar", "dzT": "Como a IA é usada: um tutor estruturado, não um chat aberto", "dz0": "As apps aplicam o desenho de um ensaio aleatorizado com estudantes de Física de Harvard, que aprenderam mais e em menos tempo com um tutor de IA estruturado do que numa aula de aprendizagem ativa (Kestin et al., 2025). Esse resultado não foi comprovado neste mestrado. O desenho consiste nisto:", "dz1": "O tutor acompanha cada problema passo a passo, por ordem, e pergunta antes de explicar.", "dz2": "As respostas apoiam-se em soluções resolvidas, escritas previamente e revistas pelos docentes, por isso não tem de as inventar.", "dz3": "O que se pode verificar (respostas, doses, escalas, tempos) é verificado pelo código, não pela IA.", "dz4": "Feedback imediato, o seu próprio ritmo e um pré-teste e um pós-teste breves em cada lição para ver o que aprendeu.", "dz5": "Referência: Kestin, G., Miller, K., Klales, A., Milbourne, T. &amp; Ponti, G. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. <i>Scientific Reports<\/i>, 15, 17458. <a href=\"https://doi.org/10.1038/s41598-025-97652-6\" target=\"_blank\" rel=\"noopener\">doi:10.1038/s41598-025-97652-6<\/a>", "dz6": "Dados de aprendizagem: cada app guarda um registo anónimo da sua prática no seu próprio navegador. Pode exportá-lo se quiser; nada é enviado. Qualquer uso em investigação exige aprovação de uma comissão de ética e consentimento informado.", "segT": "Para aprender, não para atender", "seg": "São ferramentas de formação com casos fictícios. Não servem para decidir sobre doentes reais nem substituem os protocolos do seu serviço, o resumo das características dos medicamentos ou o juízo clínico. Não introduza dados de doentes. Cada app indicará a norma clínica que segue e o respetivo ano.", "i1t": "Como se usam?", "i1": "Abra a app da sua unidade curricular e comece a praticar: os casos, os simuladores e o acompanhamento do progresso funcionam sem chave. Para ativar o tutor de IA, adicione a sua própria chave (OpenAI, Google Gemini ou Anthropic Claude); fica guardada só no seu navegador.", "i2t": "De onde vem o conteúdo?", "i2": "Do programa que a UMH publica para cada unidade curricular. O que não consta do programa é assinalado como proposta pendente de revisão pelos docentes.", "i3t": "Como se citam?", "i3": "Cada app publicada tem autores com ORCID e um DOI do Zenodo. Use o botão «Como citar» da sua ficha.", "footDev": "Desenvolvido por", "footKey": "A sua chave de IA fica guardada no seu navegador e só é enviada ao fornecedor de IA que escolher.", "pie": "O CampusIA MedUrgencias é uma iniciativa de inovação pedagógica. Não é o site oficial do mestrado nem da UMH. Cada aplicação é da responsabilidade dos seus autores e distribui-se com licença MIT. São ferramentas de apoio: não substituem as aulas nem o critério dos docentes."}
+};
+const UI = {
+  es: {"abrir": "Abrir la app", "prep": "En preparación", "codigo": "Código", "citar": "Cómo citar", "copiado": "Cita copiada", "doiT": "DOI en trámite", "vacio": "Ninguna asignatura coincide con la búsqueda.", "idiomas": "es · en · pt", "autores": "Autores", "prof": "Profesorado (guía docente 2026-27)", "todo": "Ver las {n} personas", "resp": "responsable", "guia": "Guía docente", "ph": "Buscar por asignatura, código o profesorado", "todas": "Todas", "ects": "ECTS", "asignaturas": "asignaturas", "asignaturas1": "asignatura", "publicadas": "publicadas", "dev": "desarrollo", "externo": "profesorado externo", "colaborador": "colaboración"},
+  en: {"abrir": "Open the app", "prep": "In preparation", "codigo": "Code", "citar": "How to cite", "copiado": "Citation copied", "doiT": "DOI pending", "vacio": "No course matches your search.", "idiomas": "es · en · pt", "autores": "Authors", "prof": "Teaching staff (2026-27 course guide)", "todo": "Show all {n} people", "resp": "coordinator", "guia": "Course guide", "ph": "Search by course, code or lecturer", "todas": "All", "ects": "ECTS", "asignaturas": "courses", "asignaturas1": "course", "publicadas": "published", "dev": "development", "externo": "external lecturer", "colaborador": "collaborator"},
+  pt: {"abrir": "Abrir a app", "prep": "Em preparação", "codigo": "Código", "citar": "Como citar", "copiado": "Citação copiada", "doiT": "DOI em curso", "vacio": "Nenhuma unidade curricular corresponde à pesquisa.", "idiomas": "es · en · pt", "autores": "Autores", "prof": "Docentes (programa 2026-27)", "todo": "Ver as {n} pessoas", "resp": "responsável", "guia": "Programa oficial", "ph": "Pesquisar por unidade curricular, código ou docente", "todas": "Todas", "ects": "ECTS", "asignaturas": "unidades curriculares", "asignaturas1": "unidade curricular", "publicadas": "publicadas", "dev": "desenvolvimento", "externo": "docente externo", "colaborador": "colaboração"}
+};
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+let L = (new URLSearchParams(location.search).get('lang')) || (() => { try { return localStorage.getItem('campusia_medurgencias_lang'); } catch { return null; } })() || 'es'; if (!['es', 'en', 'pt'].includes(L)) L = 'es';
+let G = 'todas';
+const tx = k => UI[L][k];
+const ORIG = {}; document.querySelectorAll('[data-t]').forEach(el => ORIG[el.dataset.t] = el.innerHTML);
+function cita(a) {
+  const xs = a.autores.map(x => x.cita), y = L === 'es' ? ' y ' : L === 'pt' ? ' e ' : ' & ';
+  const au = xs.length > 1 ? xs.slice(0, -1).join(', ') + y + xs[xs.length - 1] : xs[0];
+  return `${au} (${a.anio}). ${a.titulo[L]} (v${a.version}) [Software]. ${a.doi ? 'https://doi.org/' + a.doi : a.repo}`;
+}
+const n = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const dec = x => L === 'en' ? String(x) : String(x).replace('.', ',');
+function persona(x) {
+  const rol = x.dev ? tx('dev') : x.rol === 'responsable' ? tx('resp') : x.rol === 'docente' ? '' : tx(x.rol);
+  return `<li${x.dev ? ' class="dev"' : ''}><b>${esc(x.n)}</b>${rol ? ` · ${esc(rol)}` : ''}${x.orcid ? ` · <a href="https://orcid.org/${esc(x.orcid)}" target="_blank" rel="noopener">ORCID ${esc(x.orcid)}</a>` : ''}</li>`;
+}
+function personas(xs) { // a partir de 6, las demás quedan plegadas
+  if (xs.length <= 6) return xs.map(persona).join('');
+  return xs.slice(0, 3).map(persona).join('') + `<li><details><summary>${esc(tx('todo').replace('{n}', xs.length))}</summary><ul>${xs.slice(3).map(persona).join('')}</ul></details></li>`;
+}
+function tarjeta(a) {
+  const pub = !!a.url;
+  return `<article class="app"><div class="app-h"><span class="app-ico" style="--c:${a.color}"><svg class="i"><use href="#i-${pub ? 'target' : 'clock'}"/></svg></span><div><h3>${esc(a.asig[L])}</h3><p class="asig">${esc(a.nombre)} · ${esc(dec(a.ects))} ${esc(tx('ects'))}</p></div></div>
+    <div class="chips"><span class="chip sede">${esc(MODULOS[a.modulo][L])}</span>${pub ? `<span class="chip ok">${esc(tx('idiomas'))}</span>` : `<span class="chip prep">${esc(tx('prep'))}</span>`}</div>
+    ${a.desc && a.desc[L] ? `<p class="desc">${esc(a.desc[L])}</p>` : ''}
+    <p class="autores-t">${esc(tx(pub ? 'autores' : 'prof'))}</p>
+    <ul class="autores">${personas(a.autores)}</ul>
+    ${pub ? `<p class="doi">${a.doi ? `DOI <a href="https://doi.org/${esc(a.doi)}" target="_blank" rel="noopener">${esc(a.doi)}</a>` : esc(tx('doiT'))} · MIT · v${esc(a.version)}</p>` : ''}
+    <div class="acciones">${pub ? `<a class="btn pri" href="${esc(a.url)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>${esc(tx('abrir'))}</a><a class="btn" href="${esc(a.repo)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg>${esc(tx('codigo'))}</a><button class="btn" type="button" data-cita="${esc(a.id)}"><svg class="i"><use href="#i-copy"/></svg>${esc(tx('citar'))}</button>` : ''}<a class="btn" href="${esc(a.guia)}" target="_blank" rel="noopener"><svg class="i"><use href="#i-doc"/></svg>${esc(tx('guia'))}</a></div></article>`;
+}
+function pinta() {
+  document.documentElement.lang = L; $('lang').value = L;
+  document.querySelectorAll('[data-t]').forEach(el => { const k = el.dataset.t; const v = L === 'es' ? ORIG[k] : T[L][k]; if (v !== undefined) el.innerHTML = el.hasAttribute('data-html') || L === 'es' ? v : esc(v); });
+  $('q').placeholder = tx('ph');
+  document.querySelectorAll('.clave[data-lang]').forEach(sec => { sec.hidden = sec.dataset.lang !== L; });
+  $('filtros').innerHTML = [{id: 'todas'}].concat(GRUPOS).map(g => `<button type="button" data-g="${g.id}" aria-pressed="${G === g.id}">${esc(g.id === 'todas' ? tx('todas') : g[L])}</button>`).join('');
+  const q = n($('q').value.trim());
+  const vis = APPS.filter(a => (G === 'todas' || a.grupo === G) && (!q || n([a.codigo, a.nombre, a.asig.en, a.asig.es, a.asig.pt, MODULOS[a.modulo][L], a.desc ? a.desc[L] : '', a.autores.map(x => x.n).join(' ')].join(' ')).includes(q)));
+  $('lista').innerHTML = vis.length ? GRUPOS.map(g => { const xs = vis.filter(a => a.grupo === g.id); if (!xs.length) return '';
+      const np = xs.filter(a => a.url).length;
+      return `<div class="grupo"><h3>${esc(g[L])}</h3><span>${xs.length} ${esc(tx(xs.length === 1 ? 'asignaturas1' : 'asignaturas'))} · ${np} ${esc(tx('publicadas'))}</span></div><div class="grid">${xs.map(tarjeta).join('')}</div>`; }).join('')
+    : `<p class="vacio">${esc(tx('vacio'))}</p>`;
+}
+$('lang').onchange = e => { L = e.target.value; try { localStorage.setItem('campusia_medurgencias_lang', L); } catch {} pinta(); };
+$('q').oninput = pinta;
+document.addEventListener('click', async e => {
+  const f = e.target.closest('[data-g]'); if (f) { G = f.dataset.g; pinta(); const b = document.querySelector(`[data-g="${G}"]`); if (b) b.focus(); return; }
+  const b = e.target.closest('[data-cita]'); if (!b) return; const a = APPS.find(x => x.id === b.dataset.cita), c = cita(a);
+  try { await navigator.clipboard.writeText(c); toast(tx('copiado') + ': ' + c); } catch { prompt(tx('citar'), c); } });
+let _t; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(_t); _t = setTimeout(() => t.classList.remove('on'), 5000); }
+document.querySelectorAll(".clave").forEach(sec => {
+  sec.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
+    sec.querySelectorAll("[data-tab]").forEach(x => { const on = x === b; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
+    sec.querySelectorAll("[data-panel]").forEach(pn => { pn.hidden = pn.dataset.panel !== b.dataset.tab; });
+  }));
+  sec.querySelectorAll("button[data-prov]").forEach(b => b.addEventListener("click", () => {
+    sec.querySelectorAll("button[data-prov]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    sec.querySelectorAll(".escalera").forEach(e => { e.hidden = e.dataset.prov !== b.dataset.prov; });
+  }));
+});
+pinta();
+</script>
+</body></html>
