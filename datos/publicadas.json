@@ -1,1 +1,19 @@
-{}
+{
+ "3645": {
+  "url": "https://campusia-mastermedurgencias.github.io/umh3645/",
+  "repo": "https://github.com/campusia-mastermedurgencias/umh3645",
+  "doi": "",
+  "version": "1.0.0",
+  "anio": 2026,
+  "titulo": {
+   "es": "umh3645: laboratorios interactivos de Ámbitos, bases bioéticas y seguridad del paciente en Medicina de Urgencias-Emergencias",
+   "en": "umh3645: interactive labs for Areas, bioethical bases and patient safety in emergency medicine",
+   "pt": "umh3645: laboratórios interativos de Âmbitos, bases bioéticas e segurança do doente em Medicina de Urgência e Emergência"
+  },
+  "desc": {
+   "es": "Ocho laboratorios: urgencia y emergencia, cadena de supervivencia, triaje, transporte sanitario, calidad, lectura crítica, bioética y seguridad del paciente. Incluye un simulacro de examen con las reglas de la guía.",
+   "en": "Eight labs: urgency and emergency, chain of survival, triage, medical transport, quality, critical reading, bioethics and patient safety. Includes a mock exam that follows the rules of the course guide.",
+   "pt": "Oito laboratórios: urgência e emergência, cadeia de sobrevivência, triagem, transporte sanitário, qualidade, leitura crítica, bioética e segurança do doente. Inclui um simulacro de exame com as regras do guia."
+  }
+ }
+}
